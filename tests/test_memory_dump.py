@@ -1,3 +1,4 @@
+
 import csv
 import tempfile
 import unittest
@@ -10,7 +11,7 @@ from memory_dump import write_memory_dump
 class TestMemoryDump(unittest.TestCase):
     """Тесты сохранения дампа памяти в CSV."""
 
-    def setUp(self):
+    def set_up(self):
         """Создаёт модель памяти для тестирования."""
         self.memory = Memory()
         self.memory.write_memory(100, 10)
@@ -18,6 +19,7 @@ class TestMemoryDump(unittest.TestCase):
         self.memory.write_memory(102, 30)
 
     def test_write_memory_dump(self):
+        self.set_up()
         with tempfile.TemporaryDirectory() as directory:
             output_path = Path(directory) / "dump.csv"
 
@@ -47,6 +49,7 @@ class TestMemoryDump(unittest.TestCase):
         )
 
     def test_invalid_address_range(self):
+        self.set_up()
         invalid_ranges = [
             (-1, 10),
             (0, -1),
