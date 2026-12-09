@@ -1,0 +1,101 @@
+program:
+  # Первый элемент: 502 / 251 = 2
+  - command: load_constant
+    constant: 502
+    register: 1
+  - command: write_memory
+    register: 1
+    address: 400
+
+  # Второй элемент: 753 / 251 = 3
+  - command: load_constant
+    constant: 753
+    register: 1
+  - command: write_memory
+    register: 1
+    address: 401
+
+  # Третий элемент: 1004 / 251 = 4
+  - command: load_constant
+    constant: 1004
+    register: 1
+  - command: write_memory
+    register: 1
+    address: 402
+
+  # Четвёртый элемент: 1255 / 251 = 5
+  - command: load_constant
+    constant: 1255
+    register: 1
+  - command: write_memory
+    register: 1
+    address: 403
+
+  # Пятый элемент: 1506 / 251 = 6
+  - command: load_constant
+    constant: 1506
+    register: 1
+  - command: write_memory
+    register: 1
+    address: 404
+
+
+  # Загружаем делитель 251 в регистр 2
+  - command: load_constant
+    constant: 251
+    register: 2
+
+  # Первый элемент: 502 / 251
+  - command: read_memory
+    address: 400
+    register: 1
+  - command: divide
+    first_register: 1
+    second_register: 2
+  - command: write_memory
+    register: 1
+    address: 400
+
+  # Второй элемент: 753 / 251
+  - command: read_memory
+    address: 401
+    register: 1
+  - command: divide
+    first_register: 1
+    second_register: 2
+  - command: write_memory
+    register: 1
+    address: 401
+
+  # Третий элемент: 1004 / 251
+  - command: read_memory
+    address: 402
+    register: 1
+  - command: divide
+    first_register: 1
+    second_register: 2
+  - command: write_memory
+    register: 1
+    address: 402
+
+  # Четвёртый элемент: 1255 / 251
+  - command: read_memory
+    address: 403
+    register: 1
+  - command: divide
+    first_register: 1
+    second_register: 2
+  - command: write_memory
+    register: 1
+    address: 403
+
+  # Пятый элемент: 1506 / 251
+  - command: read_memory
+    address: 404
+    register: 1
+  - command: divide
+    first_register: 1
+    second_register: 2
+  - command: write_memory
+    register: 1
+    address: 404

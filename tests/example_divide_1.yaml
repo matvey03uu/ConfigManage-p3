@@ -1,0 +1,92 @@
+program:
+  # Записываем исходный вектор в память
+  - command: load_constant
+    constant: 100
+    register: 1
+  - command: write_memory
+    register: 1
+    address: 500
+
+  - command: load_constant
+    constant: 200
+    register: 1
+  - command: write_memory
+    register: 1
+    address: 501
+
+  - command: load_constant
+    constant: 300
+    register: 1
+  - command: write_memory
+    register: 1
+    address: 502
+
+  - command: load_constant
+    constant: 400
+    register: 1
+  - command: write_memory
+    register: 1
+    address: 503
+
+  - command: load_constant
+    constant: 500
+    register: 1
+  - command: write_memory
+    register: 1
+    address: 504
+
+  # Загружаем делитель
+  - command: load_constant
+    constant: 10
+    register: 2
+
+  # Выполняем деление каждого элемента
+  - command: read_memory
+    address: 500
+    register: 1
+  - command: divide
+    first_register: 1
+    second_register: 2
+  - command: write_memory
+    register: 1
+    address: 500
+
+  - command: read_memory
+    address: 501
+    register: 1
+  - command: divide
+    first_register: 1
+    second_register: 2
+  - command: write_memory
+    register: 1
+    address: 501
+
+  - command: read_memory
+    address: 502
+    register: 1
+  - command: divide
+    first_register: 1
+    second_register: 2
+  - command: write_memory
+    register: 1
+    address: 502
+
+  - command: read_memory
+    address: 503
+    register: 1
+  - command: divide
+    first_register: 1
+    second_register: 2
+  - command: write_memory
+    register: 1
+    address: 503
+
+  - command: read_memory
+    address: 504
+    register: 1
+  - command: divide
+    first_register: 1
+    second_register: 2
+  - command: write_memory
+    register: 1
+    address: 504

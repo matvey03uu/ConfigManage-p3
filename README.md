@@ -247,12 +247,6 @@ python src/main.py --input tests/test_copy.yaml --output copy.bin
 python src/interpreter_main.py --input copy.bin --output memory.csv --start-address 100 --end-address 202
 ```
 
-### Запуск тестов
-
-```bash
-python -m unittest discover -s tests -v
-```
-
 Текущая реализация третьего этапа включает декодирование машинных команд, модель памяти,
 выполнение трёх команд и сохранение дампа памяти в CSV.
 
@@ -311,6 +305,104 @@ address,value
 - проверка сохранения результата в регистре назначения.
 
 Все автоматические тесты проекта выполняются командой:
+
+## Этап 5. Выполнение тестовой задачи
+
+На пятом этапе ассемблер и интерпретатор использованы для решения вычислительной задачи: поэлементного целочисленного деления вектора длины 5 на заданное число с сохранением результатов в исходный вектор.
+
+### Основная тестовая задача
+
+Исходный вектор:
+
+`[502, 753, 1004, 1255, 1506]`
+
+Делитель: `251`.
+
+Ожидаемый результат:
+
+`[2, 3, 4, 5, 6]`
+
+Тестовая программа находится в файле `tests/test_vector_divide.yaml`.
+
+Сборка программы:
+
+```bash
+python src/main.py --input tests/test_vector_divide.yaml --output vector_divide.bin
+```
+
+Запуск интерпретатора:
+
+```bash
+python src/interpreter_main.py --input vector_divide.bin --output vector_divide.csv --start-address 400 --end-address 404
+```
+
+Полученный CSV-дамп:
+
+```csv
+address,value
+400,2
+401,3
+402,4
+403,5
+404,6
+```
+
+Результаты записаны обратно в исходные адреса памяти.
+
+### Дополнительные примеры
+
+Для демонстрации работы программы созданы три дополнительных примера:
+
+| Файл | Исходный вектор | Делитель | Результат |
+|---|---|---:|---|
+| `example_divide_1.yaml` | `[100, 200, 300, 400, 500]` | 10 | `[10, 20, 30, 40, 50]` |
+| `example_divide_2.yaml` | `[504, 756, 1008, 1260, 1512]` | 252 | `[2, 3, 4, 5, 6]` |
+| `example_divide_3.yaml` | `[102, 204, 306, 408, 510]` | 102 | `[1, 2, 3, 4, 5]` |
+
+#### Пример 1
+Сборка программы:
+
+```bash
+python src/main.py --input tests/example_divide_1.yaml --output example_divide_1.bin
+```
+
+Запуск интерпретатора:
+
+```bash
+python src/interpreter_main.py --input example_divide_1.bin --output example_divide_1.csv --start-address 500 --end-address 504
+```
+
+#### Пример 2
+Сборка программы:
+
+```bash
+python src/main.py --input tests/example_divide_2.yaml --output example_divide_2.bin
+```
+
+Запуск интерпретатора:
+
+```bash
+python src/interpreter_main.py --input example_divide_2.bin --output example_divide_2.csv --start-address 600 --end-address 604
+```
+
+#### Пример 3
+Сборка программы:
+
+```bash
+python src/main.py --input tests/example_divide_3.yaml --output example_divide_3.bin
+```
+
+Запуск интерпретатора:
+
+```bash
+python src/interpreter_main.py --input example_divide_3.bin --output example_divide_3.csv --start-address 700 --end-address 704
+```
+
+Все три программы успешно скомпилированы и выполнены интерпретатором. Полученные значения проверены по CSV-дампам памяти.
+
+### Проверка проекта
+
+Автоматические тесты запускаются командой:
 
 ```bash
 python -m unittest discover -s tests -v
