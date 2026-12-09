@@ -1,0 +1,49 @@
+
+program:
+  - command: load_constant
+    constant: 10
+    register: 0
+
+  - command: write_memory
+    register: 0
+    address: 100
+
+  - command: load_constant
+    constant: 20
+    register: 0
+
+  - command: write_memory
+    register: 0
+    address: 101
+
+  - command: load_constant
+    constant: 30
+    register: 0
+
+  - command: write_memory
+    register: 0
+    address: 102
+
+  - command: read_memory
+    address: 100
+    register: 1
+
+  - command: write_memory
+    register: 1
+    address: 200
+
+  - command: read_memory
+    address: 101
+    register: 1
+
+  - command: write_memory
+    register: 1
+    address: 201
+
+  - command: read_memory
+    address: 102
+    register: 1
+
+  - command: write_memory
+    register: 1
+    address: 202
