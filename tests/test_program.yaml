@@ -1,0 +1,16 @@
+program:
+  - command: load_constant
+    constant: 66
+    register: 11
+
+  - command: read_memory
+    address: 883
+    register: 4
+
+  - command: write_memory
+    register: 9
+    address: 344
+
+  - command: divide
+    first_register: 13
+    second_register: 0
