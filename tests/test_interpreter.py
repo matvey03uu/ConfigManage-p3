@@ -95,19 +95,53 @@ class TestInterpreter(unittest.TestCase):
         self.assertEqual(memory.read_register(3), 25)
         self.assertEqual(memory.read_memory(200), 25)
 
-    def test_divide_is_not_implemented(self):
+    def test_divide(self):
         program = [
+            {
+                "command": "load_constant",
+                "A": 11,
+                "B": 20,
+                "C": 1,
+            },
+            {
+                "command": "load_constant",
+                "A": 11,
+                "B": 4,
+                "C": 2,
+            },
             {
                 "command": "divide",
                 "A": 24,
-                "B": 0,
+                "B": 2,
                 "C": 1,
             },
         ]
         machine_code = encode_program(program)
         interpreter = Interpreter(machine_code)
 
-        with self.assertRaises(NotImplementedError):
+        memory = interpreter.run()
+
+        self.assertEqual(memory.read_register(1), 5)
+
+    def test_divide_by_zero(self):
+        program = [
+            {
+                "command": "load_constant",
+                "A": 11,
+                "B": 20,
+                "C": 1,
+            },
+            {
+                "command": "divide",
+                "A": 24,
+                "B": 2,
+                "C": 1,
+            },
+        ]
+        machine_code = encode_program(program)
+        interpreter = Interpreter(machine_code)
+
+        with self.assertRaises(ZeroDivisionError):
             interpreter.run()
 
     def test_invalid_machine_code_type(self):

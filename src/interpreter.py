@@ -42,8 +42,13 @@ class Interpreter:
             value = self.memory.read_register(register)
             self.memory.write_memory(address, value)
         elif name == "divide":
-            raise NotImplementedError(
-                "Команда divide будет реализована на четвёртом этапе."
-            )
+            dividend = self.memory.read_register(address)
+            divisor = self.memory.read_register(register)
+
+            if divisor == 0:
+                raise ZeroDivisionError("Деление на ноль.")
+
+            result = dividend // divisor
+            self.memory.write_register(address, result)
         else:
             raise ValueError(f"Неизвестная команда: {name}")

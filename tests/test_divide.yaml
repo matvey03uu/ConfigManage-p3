@@ -1,0 +1,33 @@
+
+program:
+  - command: load_constant
+    constant: 20
+    register: 1
+
+  - command: load_constant
+    constant: 4
+    register: 2
+
+  - command: divide
+    first_register: 1
+    second_register: 2
+
+  - command: write_memory
+    register: 1
+    address: 300
+
+  - command: load_constant
+    constant: 81
+    register: 1
+
+  - command: load_constant
+    constant: 9
+    register: 2
+
+  - command: divide
+    first_register: 1
+    second_register: 2
+
+  - command: write_memory
+    register: 1
+    address: 301
